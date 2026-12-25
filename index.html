@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>Christmas Eve at Alivia's ✨</title>
+<style>
+:root{--night:#081426;--gold:#f8d98b;--cream:#fff5df;--red:#a52c45;--pine:#143c32}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,serif}
+button{cursor:pointer;font:inherit}.hidden{display:none!important}
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 75%,#244b5d,#081426 68%);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1s}
+.intro-card{max-width:720px}.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font:12px Arial}.intro-card h1{font-size:clamp(3rem,9vw,6rem);line-height:.95;margin:18px 0}.intro-card h1 em{color:var(--gold)}.intro-card p{line-height:1.8;color:#e4e7ed;max-width:550px;margin:20px auto 28px}
+.goldbtn{border:0;border-radius:40px;background:linear-gradient(135deg,#f9e3a6,#d6a84f);color:#34240c;padding:15px 27px;font-weight:bold;box-shadow:0 10px 30px #0006;transition:.2s}.goldbtn:hover{transform:translateY(-3px) scale(1.02)}
+#show{height:100svh;min-height:620px;position:relative;overflow:hidden;background:linear-gradient(#071426 0%,#172e4b 56%,#e5a86e 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.scene-label{position:absolute;top:22px;left:0;width:100%;text-align:center;z-index:2;color:#ffe7b0;text-shadow:0 2px 8px #000;font:12px Arial;letter-spacing:3px}
+#caption{position:absolute;z-index:4;bottom:7%;left:50%;transform:translateX(-50%);width:min(90%,720px);text-align:center;font-size:clamp(1rem,2.5vw,1.35rem);line-height:1.6;text-shadow:0 2px 12px #000;min-height:58px}
+#skip{position:absolute;z-index:5;right:18px;top:18px;background:#08142699;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:9px 14px;font:12px Arial}
+#replay{position:absolute;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);display:none}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.flake{position:absolute;top:-20px;color:white;animation:fall linear infinite;text-shadow:0 0 8px white}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#reveal{display:none;min-height:100vh;background:radial-gradient(ellipse at top,#244c3c,#081b18 70%);padding:75px 18px 90px;text-align:center}
+#reveal h2{font-size:clamp(2.4rem,6vw,4rem);color:var(--gold);margin:0 0 12px}#reveal .lead{color:#dce7dd;line-height:1.7;max-width:620px;margin:0 auto 32px}
+.present{font-size:7rem;border:0;background:none;filter:drop-shadow(0 15px 15px #0008);transition:.3s;animation:pulse 2s infinite}.present:hover{transform:scale(1.12) rotate(-6deg)}@keyframes pulse{50%{filter:drop-shadow(0 15px 28px #e6c16c88)}}
+#giftHint{color:#f7dfaa;min-height:35px}.photo-frame{display:none;margin:26px auto 0;width:min(88vw,390px);padding:12px 12px 42px;background:#fff7e9;box-shadow:0 18px 55px #0009;transform:rotate(-2deg);color:#3a2c20}.photo-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#d9d2c5}.photo-frame small{display:block;padding-top:12px;font-style:italic}
+#letter{display:none;max-width:780px;margin:55px auto 0;background:#fff5e4;color:#34291f;text-align:left;padding:clamp(25px,6vw,55px);box-shadow:0 20px 60px #0008;position:relative}#letter:before{content:"";position:absolute;inset:12px;border:1px solid #c6ad7d;pointer-events:none}#letter h3{color:#8c2b3d;font-size:2rem;margin:0 0 20px}#letter p{line-height:1.9;white-space:pre-line}
+#extras{padding:75px 6%;background:#0b211b}#extras h2{text-align:center;color:var(--gold);font-size:2.7rem}.cards{max-width:950px;margin:30px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff4df;color:#26372c;border-radius:13px;padding:22px;min-height:190px}.card h3{color:#922b3c}.card button{background:#922b3c;color:white;border:0;border-radius:20px;padding:9px 15px}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.memory button{padding:8px 0;background:#dfd2b8;color:#25362b;border:0;border-radius:5px;font-size:20px}.memory button.open{background:#bad9c0}
+footer{text-align:center;padding:35px;color:#c8d2c9;background:#071510}footer b{color:var(--gold)}
+@media(max-width:700px){#show{min-height:560px}.cards{grid-template-columns:1fr}.card{min-height:0}#caption{bottom:6%}}
+</style></head>
+<body>
+<div id="intro"><div class="intro-card"><div class="eyebrow">A special delivery from the North Pole</div><h1>Christmas Eve<br><em>at Alivia's</em></h1><p>It is a quiet winter night in West Bengal. The lights are glowing, the snow is falling somewhere in our little imaginary world… and Santa has one very important delivery to make.</p><button class="goldbtn" id="begin">✨ Begin the Christmas story</button></div></div>
+<div id="show">
+ <div class="scene-label">NORTH POLE EXPRESS • CHRISTMAS EVE</div><canvas id="sky"></canvas>
+ <button id="skip">Skip story ↗</button><div id="caption">The stars are out. Someone is on his way…</div>
+ <button class="goldbtn" id="replay">↻ Watch the story again</button>
+</div>
+<div id="reveal">
+ <div class="eyebrow">A delivery addressed to one person only</div><h2>For you, Alivia. ❤️</h2><p class="lead">Santa made it all this way just to leave you something. The gift is waiting under the tree. Go on, open it.</p>
+ <button class="present" id="openGift" aria-label="Open gift">🎁</button><div id="giftHint">Tap the present to unwrap your surprise.</div>
+ <div class="photo-frame" id="photoFrame"><img src="photos/alivia.jpeg" alt="A favourite photo of Alivia" onerror="this.style.display='none';document.getElementById('photoPlaceholder').style.display='block'"><div id="photoPlaceholder" style="display:none;background:#e8ddc9;color:#574536;padding:80px 12px">Add your picture as <b>photos/alivia.jpg</b></div><small>A bf and a slave for you Always. ❤️</small></div>
+ <article id="letter"><h3>My dearest Alivia,</h3><p>Merry Christmas, love. ❤️
+
+I still think it's lovely that I met you last year. Somehow, a meeting that could have been just another ordinary moment became the beginning of something I want to keep close. You Deserve all the happiness and you're doing really well baby
+
+I made this little Christmas story for you because you deserve something thoughtful, a little silly, and full of warmth. Even when we're far apart, I hope this reminds you that you're on my mind.
+
+I hope your Christmas is full of laughter, comfort, good food, and all the little things that make you happy. Here's to more memories, more conversations, and more chapters together.
+
+You are the best part of this little story.
+
+With all my love,
+Your very own Christmas troublemaker 🎄</p></article>
+</div>
+<section id="extras"><h2>Stay for a little Christmas fun 🎄</h2><p style="text-align:center;color:#dce7dd">Because Santa clearly had time to add bonus levels.</p>
+<div class="cards">
+ <div class="card"><h3>⭐ Catch the stars</h3><p>Catch as many stars as you can in 15 seconds.</p><b>Score: <span id="score">0</span> · <span id="time">15</span>s</b><p><button id="start">Start</button></p><div id="catch" style="height:55px;position:relative;background:#e9e0d0;border-radius:7px;overflow:hidden"></div></div>
+ <div class="card"><h3>🧠 Memory match</h3><p>Find all eight Christmas pairs.</p><div class="memory" id="memory"></div><p id="status">Find the pairs!</p><button id="shuffle">Shuffle</button></div>
+ <div class="card"><h3>💌 A tiny promise</h3><p>Press for a random little Christmas promise.</p><p id="promise">A new memory is waiting for us.</p><button id="promiseBtn">Another one</button></div>
+</div></section>
+<footer>Built with <b>love</b>, snow, and an unreasonable number of lines of code. <br>For Alivia, this Christmas and beyond. ❤️</footer>
+<div id="snow"></div>
+<audio id="music" loop><source src="music/christmas.mp3" type="audio/mpeg"></audio>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,dpr=1,started=false,sceneStart=0,raf=0;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const stars=Array.from({length:100},()=>({x:Math.random(),y:Math.random()*.65,r:Math.random()*1.8+.4,p:Math.random()*6}));
+function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawTree(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#553b2a';ctx.fillRect(-8,-5,16,38);for(let i=0;i<4;i++){ctx.fillStyle=['#164c3a','#1c6247','#15513c','#1d6849'][i];ctx.beginPath();ctx.moveTo(0,-155+i*34);ctx.lineTo(-65+i*10,-45+i*30);ctx.lineTo(65-i*10,-45+i*30);ctx.closePath();ctx.fill()}ctx.fillStyle='#f5d77e';ctx.beginPath();ctx.arc(0,-158,9,0,7);ctx.fill();for(let i=0;i<15;i++){let yy=-130+(i*23)%105,xx=Math.sin(i*13)*35;ctx.fillStyle=i%2?'#e85b59':'#f5d77e';ctx.beginPath();ctx.arc(xx,yy,3.5,0,7);ctx.fill()}ctx.restore()}
+function drawHouse(){let ground=H*.77,hw=Math.min(W*.72,650),x=(W-hw)/2;ctx.fillStyle='#d9d3c7';ctx.fillRect(x,ground-145,hw,155);ctx.fillStyle='#3a2930';ctx.beginPath();ctx.moveTo(x-28,ground-145);ctx.lineTo(W/2,ground-255);ctx.lineTo(x+hw+28,ground-145);ctx.closePath();ctx.fill();ctx.fillStyle='#4d3030';ctx.fillRect(W/2+hw*.22,ground-262,35,92);ctx.fillStyle='#e7b66e';ctx.fillRect(x+hw*.14,ground-105,75,75);ctx.fillRect(x+hw*.69,ground-105,75,75);ctx.fillStyle='#ffe6a2';ctx.fillRect(x+hw*.14+8,ground-97,59,59);ctx.fillRect(x+hw*.69+8,ground-97,59,59);ctx.fillStyle='#684a3d';ctx.fillRect(W/2-25,ground-115,50,125);ctx.fillStyle='#f3cf83';ctx.beginPath();ctx.arc(W/2+13,ground-65,3,0,7);ctx.fill();ctx.fillStyle='#f4f0e6';ctx.fillRect(0,ground,W,H-ground);return {ground,x,hw,chimneyX:W/2+hw*.22+17,chimneyY:ground-262}}
+function drawSanta(x,y,s,pose=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#a72e3c';ctx.beginPath();ctx.ellipse(0,10,20,25,0,0,7);ctx.fill();ctx.fillStyle='#f2d2b2';ctx.beginPath();ctx.arc(0,-18,15,0,7);ctx.fill();ctx.fillStyle='#f7f1e7';ctx.beginPath();ctx.arc(0,-10,14,0,Math.PI);ctx.fill();ctx.fillStyle='#b52f42';ctx.beginPath();ctx.moveTo(-15,-28);ctx.lineTo(12,-29);ctx.lineTo(0,-57);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-57,5,0,7);ctx.fill();rounded(-17,-30,34,7,3,'#fff');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-3,7,0,7);ctx.fill();ctx.strokeStyle='#edc8aa';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(-24,pose?10:25);ctx.moveTo(14,0);ctx.lineTo(24,pose?-10:22);ctx.stroke();ctx.restore()}
+function drawReindeer(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#9a603b';ctx.beginPath();ctx.ellipse(0,0,23,13,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(23,-12,11,0,7);ctx.fill();ctx.strokeStyle='#9a603b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(20,-21);ctx.lineTo(14,-37);ctx.lineTo(7,-43);ctx.moveTo(20,-21);ctx.lineTo(29,-37);ctx.lineTo(36,-42);ctx.stroke();ctx.fillStyle='#f3d9ae';ctx.beginPath();ctx.arc(30,-12,3,0,7);ctx.fill();ctx.strokeStyle='#65402f';ctx.lineWidth=3;for(let x of [-12,12]){ctx.beginPath();ctx.moveTo(x,8);ctx.lineTo(x-2,24);ctx.stroke()}ctx.restore()}
+function drawSleigh(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#a52e42';ctx.beginPath();ctx.moveTo(-55,0);ctx.quadraticCurveTo(0,22,45,0);ctx.lineTo(54,-10);ctx.lineTo(30,-5);ctx.lineTo(-35,-12);ctx.closePath();ctx.fill();ctx.strokeStyle='#f5d77e';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-55,5);ctx.quadraticCurveTo(-10,27,50,7);ctx.stroke();drawSanta(-5,-27,.65,1);ctx.restore()}
+function drawGift(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);rounded(-22,-18,44,35,4,'#b52e43');ctx.fillStyle='#f4d37d';ctx.fillRect(-4,-18,8,35);ctx.fillRect(-22,-5,44,7);ctx.strokeStyle='#f4d37d';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(-7,-22,8,6,-.4,0,7);ctx.ellipse(7,-22,8,6,.4,0,7);ctx.stroke();ctx.restore()}
+function frame(t){let elapsed=(t-sceneStart)/1000;ctx.clearRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#071426');sky.addColorStop(.65,'#263e5b');sky.addColorStop(1,'#d89a69');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+stars.forEach(a=>{ctx.globalAlpha=.55+.4*Math.sin(t/500+a.p);ctx.fillStyle='#fff4d1';ctx.beginPath();ctx.arc(a.x*W,a.y*H,a.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+let house=drawHouse(),g=house.ground;drawTree(W*.13,g,Math.min(1.1,H/800));drawTree(W*.87,g,.72);
+for(let i=0;i<45;i++){let x=(i*137+t*.012)%W,y=(i*71+t*.035)% (H*.8);ctx.fillStyle='#fff';ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,7);ctx.fill()}ctx.globalAlpha=1;
+if(elapsed<2.5){let p=Math.min(1,elapsed/2.5);let sx=-150+p*(W*.48+150),sy=H*.23+Math.sin(p*7)*14;drawReindeer(sx-80,sy-12,.9);drawReindeer(sx-125,sy-15,.75);drawSleigh(sx,sy,1.05)}
+else if(elapsed<5.5){let p=(elapsed-2.5)/3;let sx=W*.48+(1-p)*(W*.4);drawReindeer(sx-80,H*.2,.9);drawReindeer(sx-125,H*.18,.75);drawSleigh(sx,H*.22,1.05);ctx.fillStyle='#f8d98b';ctx.globalAlpha=.2;ctx.beginPath();ctx.arc(sx,H*.22,70,0,7);ctx.fill();ctx.globalAlpha=1}
+else if(elapsed<8.5){drawSanta(house.chimneyX,house.chimneyY-25,1.05);ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(house.chimneyX,house.chimneyY-15,24,8,0,0,7);ctx.fill()}
+else if(elapsed<11.5){let p=(elapsed-8.5)/3;drawSanta(house.chimneyX,house.chimneyY+30+p*105,.95);drawGift(house.chimneyX+50,house.chimneyY+65+p*75,.8)}
+else{drawGift(W/2,g-55,1.2);drawSanta(W/2-75,g-60,.8);drawTree(W*.13,g,Math.min(1.1,H/800))}
+if(elapsed>11.5&&!document.getElementById('replay').style.display)document.getElementById('replay').style.display='block';
+if(elapsed<14)raf=requestAnimationFrame(frame);else finish(); }
+const captions=[['The stars are out. Someone is on his way…',0],['Look up, Alivia. The North Pole Express has arrived.',2.5],['Santa has found your house. A very important stop.',5.5],['A careful landing… the chimney is a little narrower than expected.',8.5],['And one special present, delivered just for you.',11.5]];
+function start(){document.getElementById('intro').style.opacity=0;setTimeout(()=>document.getElementById('intro').classList.add('hidden'),950);document.getElementById('show').style.display='block';document.getElementById('reveal').style.display='none';document.getElementById('replay').style.display='none';sceneStart=performance.now();started=true;cancelAnimationFrame(raf);function captionsLoop(){if(!started)return;let e=(performance.now()-sceneStart)/1000;let c=captions.slice().reverse().find(a=>e>=a[1]);if(c)document.getElementById('caption').textContent=c[0];if(e<14)setTimeout(captionsLoop,250)}captionsLoop();raf=requestAnimationFrame(frame)}
+function finish(){started=false;document.getElementById('show').style.display='none';document.getElementById('reveal').style.display='block';document.getElementById('reveal').scrollIntoView({behavior:'smooth'})}
+document.getElementById('begin').onclick=()=>{start();let m=document.getElementById('music');m.play().catch(()=>{})};document.getElementById('skip').onclick=finish;document.getElementById('replay').onclick=()=>{document.getElementById('show').style.display='block';document.getElementById('reveal').style.display='none';start()};
+document.getElementById('openGift').onclick=()=>{document.getElementById('openGift').textContent='💝';document.getElementById('giftHint').textContent='Surprise! A little piece of my heart, saved just for you.';document.getElementById('photoFrame').style.display='block';document.getElementById('letter').style.display='block';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'})};
+const snow=document.getElementById('snow');for(let i=0;i<65;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=6+Math.random()*10+'s';f.style.animationDelay=-Math.random()*12+'s';f.style.fontSize=9+Math.random()*15+'px';snow.appendChild(f)}
+// Games
+let score=0,time=15,gt,sp;const catchBox=document.getElementById('catch');document.getElementById('start').onclick=()=>{clearInterval(gt);clearInterval(sp);score=0;time=15;document.getElementById('score').textContent=0;document.getElementById('time').textContent=15;catchBox.innerHTML='';gt=setInterval(()=>{time--;document.getElementById('time').textContent=time;if(time<=0){clearInterval(gt);clearInterval(sp);catchBox.textContent='Time! Your score: '+score;document.getElementById('start').disabled=false}},1000);document.getElementById('start').disabled=true;sp=setInterval(()=>{let b=document.createElement('button');b.textContent='⭐';b.style.cssText='position:absolute;left:'+Math.random()*85+'%;top:'+Math.random()*40+'%;border:0;background:none;font-size:24px';b.onclick=()=>{score++;document.getElementById('score').textContent=score;b.remove()};catchBox.appendChild(b);setTimeout(()=>b.remove(),1000)},600)};
+const icons=['🎄','🎅','🦌','🎁','❄️','🍪','🔔','🧦'];function memory(){let deck=[...icons,...icons].sort(()=>Math.random()-.5),first=null,lock=false,found=0,box=document.getElementById('memory');box.innerHTML='';document.getElementById('status').textContent='Find the pairs!';deck.forEach(sym=>{let b=document.createElement('button');b.textContent='?';b.onclick=()=>{if(lock||b.disabled||b.classList.contains('open'))return;b.textContent=sym;b.classList.add('open');if(!first){first=b;return}if(first.textContent===sym){first.disabled=b.disabled=true;first=null;if(++found===8)document.getElementById('status').textContent='All pairs found! You win! 🎉'}else{lock=true;let prev=first;setTimeout(()=>{prev.textContent=b.textContent='?';prev.classList.remove('open');b.classList.remove('open');first=null;lock=false},700)}};box.appendChild(b)})}memory();document.getElementById('shuffle').onclick=memory;
+const promises=['More little adventures together.','A thousand reasons to smile.','One more Christmas memory next year.','A hug waiting at the end of every long day.','More laughter than we can possibly handle.'];document.getElementById('promiseBtn').onclick=()=>document.getElementById('promise').textContent=promises[Math.floor(Math.random()*promises.length)];
+</script></body></html>
